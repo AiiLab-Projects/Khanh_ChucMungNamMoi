@@ -173,6 +173,55 @@
     }
   }
 
+  /* ---------- Kho lời chúc: lưới thẻ theo nhóm ---------- */
+  const gridEl = $('#wishGrid'), moreBtn = $('#wishMore'), noteEl = $('#galleryNote'), titleEl = $('#galleryTitle');
+  const STEP = 6;
+  let gridList = [], shown = 0;
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function shuffled(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  function cardHTML(item, i) {
+    const label = cats.find((c) => c.id === item.cat).label;
+    return '<article class="wcard" style="--i:' + (i % STEP) + '" data-i="' + i + '">' +
+      '<span class="wcard__tag">' + label + '</span>' +
+      '<p class="wcard__text">' + esc(item.text) + '</p>' +
+      '<div class="wcard__actions">' +
+      '<button type="button" class="wbtn" data-act="use">Lên thiệp</button>' +
+      '<button type="button" class="wbtn" data-act="copy">Sao chép</button>' +
+      '<div class="share"><button type="button" class="wbtn" data-act="share" aria-haspopup="true" aria-expanded="false">Chia sẻ</button><div class="share__menu" role="menu" hidden></div></div>' +
+      '</div></article>';
+  }
+
+  function showMore() {
+    const slice = gridList.slice(shown, shown + STEP);
+    gridEl.insertAdjacentHTML('beforeend', slice.map((it, k) => cardHTML(it, shown + k)).join(''));
+    shown += slice.length;
+    moreBtn.hidden = shown >= gridList.length;
+    noteEl.textContent = 'Đang hiển thị ' + shown + ' / ' + gridList.length + ' lời chúc';
+  }
+
+  function buildGrid() {
+    const src = activeCat === 'all' ? allWishes : T.data.wishes[activeCat].map((text) => ({ text, cat: activeCat }));
+    gridList = shuffled(src);
+    shown = 0;
+    gridEl.innerHTML = '';
+    titleEl.textContent = 'Kho lời chúc – ' + cats.find((c) => c.id === activeCat).label;
+    showMore();
+  }
+
+  function useOnCard(item) {
+    current = item;
+    bodyEl.classList.add('is-leaving');
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(paint, T.fx.reduce ? 0 : 260);
+    $('#wishCard').scrollIntoView({ behavior: T.fx.reduce ? 'auto' : 'smooth', block: 'center' });
+  }
+
   function init() {
     renderChips();
     chipsEl.addEventListener('click', (e) => {
@@ -181,7 +230,20 @@
       activeCat = b.dataset.id;
       $$('.chip', chipsEl).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       next();
+      buildGrid();
     });
+
+    moreBtn.addEventListener('click', showMore);
+    gridEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const card = btn.closest('.wcard');
+      const item = gridList[+card.dataset.i];
+      if (btn.dataset.act === 'use') useOnCard(item);
+      else if (btn.dataset.act === 'copy') copyText(item.text + '\n— Xuân Đoàn Viên');
+      else share(btn, card.querySelector('.share__menu'), item.text);
+    });
+    buildGrid();
 
     $('#wishNext').addEventListener('click', () => {
       next();

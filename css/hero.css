@@ -1,6 +1,6 @@
 /* ===== HERO ===== */
 .hero {
-  position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; isolation: isolate; overflow: hidden;
+  position: relative; min-height: min(100vh, 60rem); min-height: min(100svh, 60rem); display: grid; align-items: center; isolation: isolate; overflow: hidden;
   padding: calc(var(--nav-h) + 2.2rem) 0 7rem; color: var(--cream);
   background:
     radial-gradient(ellipse 70% 55% at 72% 42%, rgba(255, 196, 80, .28), transparent 70%),
@@ -140,4 +140,17 @@
   .prop--chung { right: 4%; }
   .mascot { width: min(56vw, 250px); }
   .hero__cta .btn--ghost { display: none; }
+}
+
+/* Laptop / desktop (có sidebar): thu nhỏ tiêu đề theo bề rộng nội dung, đưa lồng đèn & cành hoa ra mép để không đè chữ */
+@media (min-width: 1024px) {
+  .hero { padding-top: 4.5rem; }
+  .hero__title { font-size: clamp(3rem, 4.9vw, 5.6rem); }
+  .hero__grid { padding-inline: clamp(1rem, 4vw, 5rem); }
+  .branch { width: clamp(220px, 24vw, 26rem); }
+  .lantern { width: clamp(54px, 4.6vw, 6rem); }
+  .lantern--1 { left: 1.2%; }
+  .lantern--4 { right: 1.2%; }
+  .lantern--2, .lantern--3 { display: none; }
+  .mascot { width: min(100%, 32rem); }
 }

@@ -132,6 +132,8 @@
     const center = () => { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; };
     center();
     addEventListener('load', center);
+    // Khu vực bị ẩn lúc khởi tạo nên cần căn giữa lại mỗi khi người dùng mở view này
+    T.router.on('hai-loc', center);
   }
 
   T.tree = { init };

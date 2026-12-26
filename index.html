@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chúc Mừng Năm Mới – Xuân Đoàn Viên</title>
   <meta name="description" content="Xuân đã về – Chúc mừng năm mới. Nhận lời chúc Tết ngẫu nhiên, thơ chúc Tết, câu đối, hái lộc đầu xuân và đếm ngược giao thừa theo giờ Việt Nam.">
-  <meta name="theme-color" content="#8f0f1c">
+  <meta name="theme-color" content="#000000" id="themeColor">
   <meta property="og:title" content="Chúc Mừng Năm Mới – Xuân Đoàn Viên">
   <meta property="og:description" content="Vạn sự như ý, an khang thịnh vượng. Nhận lời chúc, hái lộc và đón giao thừa cùng chúng tôi.">
   <meta property="og:type" content="website">
@@ -14,10 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@600;800;900&family=Ma+Shan+Zheng&display=swap">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/intro.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/sections.css">
 </head>
-<body>
+<body class="is-intro">
 
 <!-- ============ SVG SPRITE: toàn bộ hình minh hoạ được vẽ bằng vector, không phụ thuộc file ảnh ngoài ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -182,6 +183,17 @@
   </symbol>
 </svg>
 
+<!-- ============ INTRO: màn hình mở đầu, đen tuyền & tối giản ============ -->
+<section class="intro" id="intro" aria-labelledby="introTitle">
+  <div class="intro__inner">
+    <h1 class="intro__title" id="introTitle">Đây là lời chúc cho tất cả mọi người <span class="intro__by">- Từ Khánh</span></h1>
+    <button class="intro__btn" id="introStart" type="button">BẮT ĐẦU</button>
+  </div>
+</section>
+
+<!-- ============ WEBSITE CHÍNH (bị vô hiệu hoá cho tới khi bấm BẮT ĐẦU) ============ -->
+<div class="app" id="app" inert>
+
 <a class="skip" href="#noi-dung">Bỏ qua điều hướng</a>
 
 <canvas id="petals" aria-hidden="true"></canvas>
@@ -189,19 +201,20 @@
 
 <!-- ============ ĐIỀU HƯỚNG ============ -->
 <header class="nav" id="nav">
-  <div class="nav__inner container">
-    <a class="brand" href="#trang-chu" aria-label="Xuân Đoàn Viên – về đầu trang">
+  <div class="nav__inner">
+    <a class="brand" href="#trang-chu" data-go="trang-chu" aria-label="Xuân Đoàn Viên – về trang chủ">
       <svg class="brand__ico"><use href="#i-coin"/></svg>
-      <span class="brand__txt">Xuân Đoàn Viên</span>
+      <span><span class="brand__txt">Xuân Đoàn Viên</span><small class="brand__sub">Lời chúc từ Khánh</small></span>
     </a>
 
     <nav class="nav__links" id="navLinks" aria-label="Điều hướng chính">
-      <a href="#trang-chu">Trang chủ</a>
-      <a href="#loi-chuc">Lời chúc</a>
-      <a href="#tho-tet">Thơ Tết</a>
-      <a href="#cau-doi">Câu đối</a>
-      <a href="#hai-loc">Hái lộc</a>
-      <a href="#dem-nguoc">Đếm ngược</a>
+      <a href="#trang-chu" data-go="trang-chu"><svg class="nav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Trang chủ</a>
+      <a href="#loi-chuc" data-go="loi-chuc"><svg class="nav__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Lời chúc</a>
+      <a href="#tho-tet" data-go="tho-tet"><svg class="nav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11a2.8 2.8 0 0 0-4-4L4 15l-1 5zM14 6l4 4"/></svg>Thơ chúc Tết</a>
+      <a href="#cau-doi" data-go="cau-doi"><svg class="nav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h6"/></svg>Câu đối</a>
+      <a href="#hai-loc" data-go="hai-loc"><svg class="nav__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18M12 8C9 8 7 6 8.5 4.5S12 5 12 8c0-3 2.5-4.5 3.5-3.5S15 8 12 8z"/></svg>Hái lộc đầu xuân</a>
+      <a href="#dem-nguoc" data-go="dem-nguoc"><svg class="nav__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>Đếm ngược năm mới</a>
+      <a href="#thong-diep" data-go="thong-diep"><svg class="nav__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>Thông điệp từ Khánh</a>
     </nav>
 
     <div class="nav__tools">
@@ -220,10 +233,12 @@
   </div>
 </header>
 
+<div class="stage">
 <main id="noi-dung">
 
-  <!-- ============ HERO ============ -->
-  <section id="trang-chu" class="hero" aria-labelledby="heroTitle">
+  <!-- ============ VIEW: TRANG CHỦ ============ -->
+  <div class="view" id="trang-chu" data-title="Trang chủ" tabindex="-1">
+  <section id="hero" class="hero" aria-labelledby="heroTitle">
     <div class="hero__bg" aria-hidden="true">
       <div class="hero__glow"></div>
       <div class="hero__sparkles" id="sparkles"></div>
@@ -247,7 +262,7 @@
             <svg class="btn__ico"><use href="#i-lixi"/></svg>
             <span>KHÁM PHÁ LỜI CHÚC TẾT</span>
           </button>
-          <a class="btn btn--ghost" href="#hai-loc">Hái lộc đầu xuân</a>
+          <a class="btn btn--ghost" href="#hai-loc" data-go="hai-loc">Hái lộc đầu xuân</a>
         </div>
       </div>
 
@@ -274,8 +289,38 @@
     </div>
   </section>
 
-  <!-- ============ LỜI CHÚC NGẪU NHIÊN ============ -->
-  <section id="loi-chuc" class="sec sec--cream" aria-labelledby="wishTitle" style="--edge:#5a0a12">
+  <!-- Lời chúc ngẫu nhiên + thẻ khám phá -->
+  <section class="home-extra sec sec--cream" aria-labelledby="homeExploreTitle" style="--edge:#5a0a12">
+    <div class="container">
+      <div class="quick reveal">
+        <span class="quick__badge">Lời chúc may mắn hôm nay</span>
+        <p class="quick__text" id="homeWish" aria-live="polite"></p>
+        <div class="quick__actions">
+          <button class="btn btn--soft" id="homeWishNext" type="button">Lời chúc khác</button>
+          <button class="btn btn--soft" id="homeWishCopy" type="button">Sao chép</button>
+        </div>
+      </div>
+
+      <header class="sec-head reveal">
+        <p class="eyebrow">Khám phá</p>
+        <h2 id="homeExploreTitle">Bạn muốn đi đâu trước?</h2>
+        <p class="sec-head__lead">Mỗi khu vực là một góc nhỏ của mùa xuân. Chọn một thẻ để bắt đầu hành trình.</p>
+      </header>
+
+      <div class="gcards">
+        <button class="gcard reveal" type="button" data-go="loi-chuc"><svg class="gcard__art"><use href="#i-mai"/></svg><h3>Lời chúc</h3><p>Thiệp chúc Tết cho gia đình, bạn bè, người yêu, thầy cô, đồng nghiệp.</p><span class="gcard__go">Mở thiệp <i aria-hidden="true">→</i></span></button>
+        <button class="gcard reveal" type="button" data-go="tho-tet"><svg class="gcard__art"><use href="#i-dao"/></svg><h3>Thơ chúc Tết</h3><p>Những vần thơ trên giấy đỏ, giấy vàng đậm chất thư pháp.</p><span class="gcard__go">Đọc thơ <i aria-hidden="true">→</i></span></button>
+        <button class="gcard reveal" type="button" data-go="cau-doi"><span class="gcard__han" aria-hidden="true">春</span><h3>Câu đối</h3><p>Các cặp câu đối đỏ treo hai bên, chữ lớn ở giữa.</p><span class="gcard__go">Xem câu đối <i aria-hidden="true">→</i></span></button>
+        <button class="gcard reveal" type="button" data-go="hai-loc"><svg class="gcard__art"><use href="#i-lixi"/></svg><h3>Hái lộc đầu xuân</h3><p>Chạm vào bao lì xì trên cây mai, cây đào để nhận lộc.</p><span class="gcard__go">Đi hái lộc <i aria-hidden="true">→</i></span></button>
+        <button class="gcard reveal" type="button" data-go="dem-nguoc"><svg class="gcard__art"><use href="#i-lantern"/></svg><h3>Đếm ngược năm mới</h3><p>Đồng hồ chạy thật đến 00:00 ngày 01/01/2027, giờ Việt Nam.</p><span class="gcard__go">Xem đồng hồ <i aria-hidden="true">→</i></span></button>
+        <button class="gcard reveal" type="button" data-go="thong-diep"><svg class="gcard__art"><use href="#i-coin"/></svg><h3>Thông điệp từ Khánh</h3><p>Một lá thư nhỏ gửi đến tất cả mọi người.</p><span class="gcard__go">Đọc thư <i aria-hidden="true">→</i></span></button>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ============ VIEW: LỜI CHÚC ============ -->
+  <section id="loi-chuc" class="view sec sec--cream" data-title="Lời chúc" tabindex="-1" aria-labelledby="wishTitle">
     <div class="container">
       <header class="sec-head reveal">
         <p class="eyebrow">Thiệp xuân</p>
@@ -283,6 +328,7 @@
         <p class="sec-head__lead">Chọn người bạn muốn gửi lời chúc, rồi nhấn nút để nhận một tấm thiệp Tết mới. Mỗi lần nhấn là một lời chúc khác.</p>
       </header>
 
+      <div class="wishes__top">
       <div class="chips reveal" id="wishChips" role="group" aria-label="Chọn nhóm lời chúc"></div>
 
       <article class="ecard reveal" id="wishCard" aria-live="polite">
@@ -325,11 +371,21 @@
         </button>
       </div>
       <p class="muted center" id="wishCount" aria-live="polite"></p>
+      </div>
+
+      <div class="gallery">
+        <header class="gallery__head reveal">
+          <h3 id="galleryTitle">Kho lời chúc</h3>
+          <p id="galleryNote" class="muted"></p>
+        </header>
+        <div class="wgrid" id="wishGrid"></div>
+        <div class="gallery__more"><button class="btn btn--soft" id="wishMore" type="button">Xem thêm lời chúc</button></div>
+      </div>
     </div>
   </section>
 
-  <!-- ============ THƠ CHÚC TẾT ============ -->
-  <section id="tho-tet" class="sec sec--jade" aria-labelledby="poemTitle" style="--edge:#fff3d6">
+  <!-- ============ VIEW: THƠ CHÚC TẾT ============ -->
+  <section id="tho-tet" class="view sec sec--jade" data-title="Thơ chúc Tết" tabindex="-1" aria-labelledby="poemTitle">
     <div class="container">
       <header class="sec-head sec-head--light reveal">
         <p class="eyebrow">Thư pháp đầu xuân</p>
@@ -342,7 +398,7 @@
   </section>
 
   <!-- ============ CÂU ĐỐI ============ -->
-  <section id="cau-doi" class="sec sec--maroon" aria-labelledby="coupletTitle" style="--edge:#124d31">
+  <section id="cau-doi" class="view sec sec--maroon" data-title="Câu đối" tabindex="-1" aria-labelledby="coupletTitle">
     <div class="container">
       <header class="sec-head sec-head--light reveal">
         <p class="eyebrow">Câu đối đỏ</p>
@@ -373,7 +429,7 @@
   </section>
 
   <!-- ============ HÁI LỘC ============ -->
-  <section id="hai-loc" class="sec sec--garden" aria-labelledby="lixiTitle" style="--edge:#3a060d">
+  <section id="hai-loc" class="view sec sec--garden" data-title="Hái lộc đầu xuân" tabindex="-1" aria-labelledby="lixiTitle">
     <div class="container">
       <header class="sec-head reveal">
         <p class="eyebrow">Lộc xuân</p>
@@ -398,7 +454,7 @@
   </section>
 
   <!-- ============ ĐẾM NGƯỢC ============ -->
-  <section id="dem-nguoc" class="sec sec--night" aria-labelledby="cdTitle" style="--edge:#fff0c9">
+  <section id="dem-nguoc" class="view sec sec--night" data-title="Đếm ngược năm mới" tabindex="-1" aria-labelledby="cdTitle">
     <div class="container">
       <header class="sec-head sec-head--light reveal">
         <p class="eyebrow" id="cdEyebrow">Giao thừa đang đến</p>
@@ -428,6 +484,28 @@
       </div>
     </div>
   </section>
+
+  <!-- ============ VIEW: THÔNG ĐIỆP TỪ KHÁNH ============ -->
+  <section id="thong-diep" class="view sec sec--letter" data-title="Thông điệp từ Khánh" tabindex="-1" aria-labelledby="letterTitle">
+    <div class="container">
+      <article class="letter reveal">
+        <svg class="letter__flower letter__flower--l" aria-hidden="true"><use href="#i-mai"/></svg>
+        <svg class="letter__flower letter__flower--r" aria-hidden="true"><use href="#i-dao"/></svg>
+        <p class="letter__eyebrow">Thư gửi tất cả mọi người</p>
+        <h2 class="letter__title" id="letterTitle">Thông điệp từ Khánh</h2>
+        <div class="letter__body" id="letterBody">
+          <p>Những lời chúc này được gửi đến tất cả mọi người. Mong rằng một năm mới sẽ mang đến thật nhiều niềm vui, sức khỏe, bình an và những điều tốt đẹp.</p>
+          <p>Cảm ơn bạn đã ghé qua. Hãy chọn những lời chúc bạn thích, sao chép và gửi đến người thân, bạn bè của mình nhé.</p>
+        </div>
+        <p class="letter__sign">Thân mến,<span>Khánh</span></p>
+        <div class="letter__actions">
+          <button class="btn btn--soft" id="letterCopy" type="button">Sao chép thư</button>
+          <button class="btn btn--gold" type="button" data-go="loi-chuc"><span>Nhận một lời chúc</span></button>
+        </div>
+        <span class="letter__seal" aria-hidden="true">福</span>
+      </article>
+    </div>
+  </section>
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -445,15 +523,17 @@
     <p class="footer__big">Chúc mừng năm mới</p>
     <p class="footer__msg">Vạn sự như ý – An khang thịnh vượng. Mong mỗi nhà đều có một mùa xuân đoàn viên, ấm áp và đủ đầy.</p>
     <nav class="footer__nav" aria-label="Liên kết nhanh">
-      <a href="#loi-chuc">Lời chúc</a><a href="#tho-tet">Thơ Tết</a><a href="#cau-doi">Câu đối</a><a href="#hai-loc">Hái lộc</a><a href="#dem-nguoc">Đếm ngược</a>
+      <a href="#trang-chu" data-go="trang-chu">Trang chủ</a><a href="#loi-chuc" data-go="loi-chuc">Lời chúc</a><a href="#tho-tet" data-go="tho-tet">Thơ Tết</a><a href="#cau-doi" data-go="cau-doi">Câu đối</a><a href="#hai-loc" data-go="hai-loc">Hái lộc</a><a href="#dem-nguoc" data-go="dem-nguoc">Đếm ngược</a><a href="#thong-diep" data-go="thong-diep">Từ Khánh</a>
     </nav>
     <p class="footer__copy">Xuân Đoàn Viên · Tết <span class="js-canchi">Đinh Mùi</span> <span class="js-year">2027</span> · Làm với tất cả tấm lòng cho ngày Tết Việt Nam.</p>
   </div>
 </footer>
+</div><!-- /.stage -->
 
 <button class="totop" id="toTop" type="button" aria-label="Quay về đầu trang" hidden>
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
+</div><!-- /#app -->
 
 <!-- ============ MODAL MỞ LÌ XÌ ============ -->
 <div class="lx" id="lx" role="dialog" aria-modal="true" aria-labelledby="lxTag" aria-hidden="true">
@@ -501,6 +581,7 @@
 <script src="js/effects.js"></script>
 <script src="js/decor.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/router.js"></script>
 <script src="js/lixi.js"></script>
 <script src="js/wishes.js"></script>
 <script src="js/poems.js"></script>

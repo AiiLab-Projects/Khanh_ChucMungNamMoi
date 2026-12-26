@@ -20,8 +20,9 @@
   function render(first) {
     const c = list[idx];
     stageEl.classList.remove('is-writing');
+    // Vế thứ nhất được viết xong rồi mới đến vế thứ hai
     leftEl.innerHTML = strip(c.left, 0);
-    rightEl.innerHTML = strip(c.right, 1);
+    rightEl.innerHTML = strip(c.right, c.left.split(/\s+/).length + 3);
     leftEl.setAttribute('aria-label', 'Vế thứ nhất: ' + c.left);
     rightEl.setAttribute('aria-label', 'Vế thứ hai: ' + c.right);
     hoanhEl.textContent = c.hoanh;
@@ -51,6 +52,7 @@
       else if (e.key === 'ArrowRight') go(idx + 1);
     });
     render(true);
+    T.router.on('cau-doi', () => render(true));
   }
 
   T.couplets = { init };

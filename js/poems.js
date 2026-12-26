@@ -27,7 +27,7 @@
       '<span class="paper__rod paper__rod--t"></span>' +
       '<h3 class="paper__title">' + p.title + '</h3>' +
       '<span class="paper__orn" aria-hidden="true"><svg><use href="#i-coin"/></svg></span>' +
-      '<p class="paper__poem">' + p.lines.map((l) => '<span>' + l + '</span>').join('') + '</p>' +
+      '<p class="paper__poem">' + p.lines.map((l, n) => '<span style="--n:' + n + '">' + l + '</span>').join('') + '</p>' +
       '<div class="paper__foot"><button class="paper__copy" type="button" data-i="' + i + '">Sao chép</button>' +
       '<span class="paper__seal" aria-hidden="true">' + p.seal + '</span></div>' +
       '<span class="paper__rod paper__rod--b"></span>' +
@@ -57,6 +57,7 @@
   function init() {
     renderTabs();
     renderPapers();
+    T.router.on('tho-tet', renderPapers);
     tabsEl.addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (b && b.dataset.id !== active) select(b.dataset.id); });
     tabsEl.addEventListener('keydown', (e) => {
       const tabs = $$('.tab', tabsEl);

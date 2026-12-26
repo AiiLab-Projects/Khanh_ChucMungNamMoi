@@ -109,7 +109,7 @@
   }
 
   function initPetals() {
-    const n = reduce ? 0 : (W < 700 ? 14 : W < 1200 ? 22 : 30);
+    const n = reduce ? 0 : (W < 700 ? 14 : W < 1200 ? 22 : W < 1800 ? 30 : 40);
     petals = [];
     for (let i = 0; i < n; i++) petals.push(newPetal(true));
   }
@@ -276,7 +276,9 @@
     if (!petals.length && !parts.length && !rockets.length && !fxDirty) { cancelAnimationFrame(raf); raf = 0; }
   }
 
-  function wake() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  // Hiệu ứng chỉ chạy sau khi người dùng rời màn hình intro (T.fx.enable)
+  let enabled = false;
+  function wake() { if (enabled && !raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else wake();
@@ -286,10 +288,10 @@
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); wake(); }, 150); });
 
   resize();
-  wake();
 
   T.fx = {
     reduce,
+    enable() { enabled = true; resize(); wake(); },
     sprites: S,
     explode: (x, y, o) => explode(x, y, o),
     launch,

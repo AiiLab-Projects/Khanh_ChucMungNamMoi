@@ -91,20 +91,11 @@
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); }, { once: true });
   }
 
-  /* ---------- Cuộn mượt tới mục ---------- */
-  function scrollToId(id) {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: T.fx.reduce ? 'auto' : 'smooth', block: 'start' });
-  }
-
   /* ---------- Điều hướng ---------- */
   function initNav() {
     const nav = $('#nav'), burger = $('#burger'), links = $('#navLinks');
-    const sections = $$('main > section[id]');
-    const anchors = $$('a', links);
 
     const onScroll = () => {
-      nav.classList.toggle('is-scrolled', scrollY > 24);
       const top = $('#toTop');
       const show = scrollY > 700;
       if (top.hidden === show) top.hidden = !show;
@@ -112,17 +103,6 @@
     };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        anchors.forEach((a) => {
-          const on = a.getAttribute('href') === '#' + en.target.id;
-          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach((s) => spy.observe(s));
 
     const setMenu = (open) => {
       burger.setAttribute('aria-expanded', String(open));
@@ -163,5 +143,5 @@
     });
   }
 
-  T.ui = { $, $$, pick, bag, toast, copyText, share, scrollToId, initNav, initReveal, initSound };
+  T.ui = { $, $$, pick, bag, toast, copyText, share, initNav, initReveal, initSound };
 })(window.Tet);
